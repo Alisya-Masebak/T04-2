@@ -1,17 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>T04-2: Manipulate and add elements to a webpage with D3</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Appliance Energy AU</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
 </head>
 <body>
-  <!-- ...existing navigation/header code... -->
-  </header>
-  <h1>Appliance Energy Consumption</h1>
-  <div id="content"></div>
-  <svg width="300" height="150"></svg>
-  <!-- Load D3 first, then your D3 code file -->
-  <script src="https://d3js.org/d3.v7.min.js"></script>
-  <script src="energy-d3.js"></script>
+     <!-- Header with navigation -->
+    <header>
+        <nav class="nav">
+            <ul>
+                <!-- Logo (clickable to go home) -->
+                <li><img src="power_logo.png" alt="Power logo" onclick="goHome()"></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="televisions.html">Televisions</a></li>
+                <li><a href="about.html">About Us</a></li>        
+            </ul>
+        </nav>
+    </header>
+
+    <!-- D3 elements for Step 1 -->
+    <h1>Appliance Energy Consumption</h1>
+    <div id="content"></div>
+    <!-- Give the SVG a size so shapes can be seen -->
+    <svg width="300" height="150"></svg>
+
+    <!-- Main content area (commented out or removed for this step) -->
+    <!--
+    <main>
+        <h1>Appliance Energy Use in Australia</h1>
+        <p>This site gives a simple overview of household appliance energy consumption in the Australian market.</p>
+        <section class="hero">
+            <h2>Quick facts</h2>
+            <ul>
+                <li>Energy labels (star ratings) help compare appliance efficiency at a glance.</li>
+                <li>Standby power can add unexpected costs—turn devices fully off when not in use.</li>
+                <li>Choosing higher-efficiency models usually pays back through lower electricity bills.</li>
+            </ul>
+        </section>
+    </main>
+    -->
+
+    <footer>
+        <div class="footer-inner">
+            <span>© <span id="year"></span> Alisya</span>
+            <span>Built with assistance from GenAI for starter code/content</span>
+        </div>
+    </footer>
+    <!-- Load D3 first, then your D3 code file -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="energy-d3.js"></script>
 </body>
 </html>

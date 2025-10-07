@@ -1,0 +1,143 @@
+/* General page styles */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  line-height: 1.6; /*more space between lines for readability*/
+}
+
+/* Header */
+header {
+  background-color: #00796b;
+  color: white;
+  border-bottom: 3px solid #004d40;
+}
+
+.header-container {
+  max-width: 1200px; /*keep content centered and not too wide*/
+  margin: 0 auto; /*center horizontally*/
+  padding: 1rem 2rem; /*space inside container*/
+  display: flex; /*place items in a row*/
+  justify-content: space-between;
+  align-items: center; 
+  flex-wrap: wrap;/*move items to next line if screen is small*/
+  gap: 1rem; /*space between items*/
+}
+
+header img {
+  width: 160px;
+  height: auto;
+  display: block;
+}
+
+/* Navigation menu */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex; /*horizontal menu*/
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap; /* wrap menu items if screen too small */
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  padding: 6px 10px;/* clickable area */
+  border-radius: 6px;/* rounded corners */
+  transition: background 0.3s, color 0.3s;
+}
+
+nav ul li a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+nav ul li a.active {
+  background: white;
+  color: #00796b;
+}
+
+/* Logo inside nav (if used as an icon) */
+nav ul li img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #004d40;
+  padding: 6px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+nav ul li img:hover {
+  transform: scale(1.1);
+}
+
+/* Main content */
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 8px;/* rounded corners */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);/* soft shadow */
+}
+
+h1 {
+  margin-top: 0; /* remove extra space on top */
+}
+
+/* Hero section (Credits box) */
+.hero {
+  background: #e0f2f1; /* light teal */
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  
+}
+
+.hero h2 {
+  margin-top: 0;
+  color: #004d40; /* darker teal */
+}
+
+/* Footer */
+footer {
+  background-color: #00796b;
+  color: white;
+  border-top: 3px solid #004d40;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  font-size: 0.9rem;
+  display: flex;/* arrange footer content side by side */
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap; /* wrap on smaller screens */
+}
+
+/* Center charts inside each section */
+section p{
+  text-align: center; /* center text + images */
+  margin: 2rem 0;
+}
+section h3 {
+  margin-bottom: 1rem;
+  color: #004d40;
+  text-align: center;
+}
+
+section img {
+  display: block;           /* make image block-level */
+  margin: 0 auto 1rem auto; /* center horizontally + spacing below */
+  max-width: 80%;           /* responsive */
+  height: auto;
+  border-radius: 6px;       /* optional: rounded corners */
+}
+
