@@ -24,8 +24,18 @@
     <!-- D3 elements for Step 1 -->
     <h1>Appliance Energy Consumption</h1>
     <div id="content"></div>
+    <p>Purchasing a low energy consumption TV will help with your energy bills!</p>
+    </div>
     <!-- Give the SVG a size so shapes can be seen -->
-    <svg width="300" height="150"></svg>
+    <!-- Load D3 first, then your D3 code file -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- NEW: JS for T04-3 only -->
+    <!-- NEW: T04-4 loader -->
+    <script src="t04-4-load.js"></script>
+    <!-- Add the responsive container (required by t04-5) -->
+    <div class="responsive-svg-container"></div>
+    <!-- Draw the chart using that data -->
+    <script src="t04-5-bars.js"></script>
 
     <!-- Main content area (commented out or removed for this step) -->
     <!--
@@ -42,22 +52,12 @@
         </section>
     </main>
     -->
-
     <footer>
         <div class="footer-inner">
             <span>© <span id="year"></span> Alisya</span>
             <span>Built with assistance from GenAI for starter code/content</span>
         </div>
     </footer>
-    <!-- Load D3 first, then your D3 code file -->
-    <script src="https://d3js.org/d3.v7.min.js"></script>
-    <script src="energy-d3.js"></script>
-    <!-- NEW: JS for T04-3 only -->
-    <script src="t04-3-bars.js"></script>
-    <!-- NEW: T04-4 loader -->
-    <script src="t04-4-load.js"></script>
-    <!-- Draw the chart using that data -->
-    <script src="t04-5-bars.js"></script>
-
+    
 </body>
 </html>

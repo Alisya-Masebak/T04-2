@@ -140,10 +140,32 @@ section img {
   height: auto;
   border-radius: 6px;       /* optional: rounded corners */
 }
-/* Step 2: Responsive SVG Container */
 .responsive-svg-container {
-  margin: 0 auto;          /* Center horizontally */
-  width: 100%;             /* Take up full available width */
-  max-width: 1200px;       /* Prevent from stretching too wide */
+  display: flex;
+  justify-content: center; /* centers the SVG horizontally */
+  margin-top: -20px; /* reduce vertical gap under the heading */
+}
+/* --- Center and tighten chart area --- */
+#content {
+  display: flex;
+  justify-content: center;     /* center the bar chart */
+  align-items: center;
+  margin-top: -10px;           /* reduce gap under the title */
+  margin-bottom: 10px;         /* small spacing before paragraph */
 }
 
+/* Keep the D3 chart container centered */
+.responsive-svg-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0;               /* remove extra top spacing */
+}
+
+/* Style and center the paragraph below chart */
+#content + p {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #333;
+  margin-top: 0.5rem;          /* small neat gap after chart */
+}

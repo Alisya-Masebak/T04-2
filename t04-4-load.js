@@ -1,27 +1,33 @@
-// t04-4-load.js
-// Step 4: Load CSV, convert data types, and do basic data checks
-
-/* Stub: will draw the chart in T04-5 */
+// Load the tvBrandCount.csv file from /data
+d3.csv("data/tvBrandCount.csv", d => {
+  return {
+    brand: d.brand,     // keep text as-is
+    count: +d.count     // convert string to number using '+'
+  };
+}).then(data => {
+  console.log(data); // array of typed objects
+});
+/* Stub: will draw the chart in T04-5 
 function createBarChart(data) {
   console.log("createBarChart received", data.length, "rows");
-}
+}*/
 
 /* Load CSV, Convert Type, Quick Check */
 d3.csv("data/tvBrandCount.csv", d => ({
-  brand: d.brand,  // keep as string
-  count: +d.count  // convert to number
+  brand: d.brand,
+  count: +d.count // convert string to number
 }))
 .then(data => {
-  // Quick console inspection
-  console.log(data); // full array of brand/count objects
+  // Quick check
+  console.log(data); // whole array
   console.log("rows:", data.length);
   console.log("max:", d3.max(data, d => d.count));
   console.log("min:", d3.min(data, d => d.count));
   console.log("extent:", d3.extent(data, d => d.count)); // [min, max]
 
-  // Optional: sort by count descending for readability
+  // Optional: sort for easier reading (descending by count)
   data.sort((a, b) => d3.descending(a.count, b.count));
 
-  // Hand off to next function (will draw chart later)
+  // Hand off to the chart builder (implemented next exercise)
   createBarChart(data);
 });
