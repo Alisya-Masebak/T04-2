@@ -162,10 +162,3 @@ section img {
   margin-top: 0;               /* remove extra top spacing */
 }
 
-/* Style and center the paragraph below chart */
-#content + p {
-  text-align: center;
-  font-size: 1.1rem;
-  color: #333;
-  margin-top: 0.5rem;          /* small neat gap after chart */
-}
