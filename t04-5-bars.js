@@ -1,25 +1,38 @@
-// t04-5-bars.js
-// Step 3: Space out the bars
-
+// t04-5-bars.js  (T04-6 scaling version)
 const createBarChart = (data) => {
-  // Create an SVG inside the container
+  // Logical (viewBox) vs physical display size
+  const viewW = 500, viewH = 1600;
+  const displayW = 640, displayH = 420;
+
   const svg = d3.select(".responsive-svg-container")
     .append("svg")
-    .attr("viewBox", "0 0 1200 400")
+    .attr("viewBox", `0 0 ${viewW} ${viewH}`)
+    .attr("width", displayW)
+    .attr("height", displayH)
     .style("border", "1px solid black");
 
-  // Bar configuration
-  const barHeight = 16;    // height of each bar
-  const barSpacing = 6;    // space between bars
+  // === Scales ===
+  // X scale (numeric)
+  const xMax = d3.max(data, d => d.count);
+  const xScale = d3.scaleLinear()
+    .domain([0, xMax])
+    .range([0, viewW]);
 
-  // Bind data and draw rectangles
-  svg
-    .selectAll("rect")
+  // Y scale (categorical)
+  const yScale = d3.scaleBand()
+    .domain(data.map(d => d.brand))
+    .range([0, viewH])
+    .paddingInner(0.2)
+    .paddingOuter(0.1);
+
+  // === Draw bars ===
+  svg.selectAll("rect")
     .data(data)
     .join("rect")
     .attr("class", d => `bar bar-${d.count}`)
-    .attr("x", 0)  // all start at left edge
-    .attr("y", (d, i) => i * (barHeight + barSpacing)) // stack vertically
-    .attr("width", d => d.count)
-    .attr("height", barHeight);
+    .attr("x", 0)
+    .attr("y", d => yScale(d.brand))
+    .attr("width", d => xScale(d.count))
+    .attr("height", yScale.bandwidth())
+    .attr("fill", "steelblue");
 };
