@@ -140,4 +140,10 @@ section img {
   height: auto;
   border-radius: 6px;       /* optional: rounded corners */
 }
+/* Step 2: Responsive SVG Container */
+.responsive-svg-container {
+  margin: 0 auto;          /* Center horizontally */
+  width: 100%;             /* Take up full available width */
+  max-width: 1200px;       /* Prevent from stretching too wide */
+}
 
